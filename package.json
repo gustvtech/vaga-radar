@@ -1,0 +1,29 @@
+{
+  "name": "vaga-radar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Organizador de candidaturas: kanban de processos seletivos, prazos e estatísticas de retorno",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@vaga-radar/web",
+    "dev:api": "npm run start:dev --workspace=@vaga-radar/api",
+    "build": "npm run build --workspace=@vaga-radar/api && npm run build --workspace=@vaga-radar/web",
+    "lint": "eslint .",
+    "test": "npm run test --workspace=@vaga-radar/api && npm run test --workspace=@vaga-radar/web",
+    "typecheck": "npm run typecheck --workspace=@vaga-radar/api && npm run typecheck --workspace=@vaga-radar/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

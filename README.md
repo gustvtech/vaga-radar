@@ -2,7 +2,9 @@
 
 > Organizador de candidaturas para quem está procurando emprego: kanban de processos seletivos, prazos de testes e entrevistas, e estatísticas de retorno.
 
-**Status:** 🚧 Em desenvolvimento (na fila, após o AgendaPet)
+[![CI](https://github.com/gustvtech/vaga-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/gustvtech/vaga-radar/actions/workflows/ci.yml)
+
+**Status:** 🚧 Em desenvolvimento — scaffold (api + web), CI e regra das etapas do funil prontos
 
 ## O problema
 
@@ -28,12 +30,39 @@ O VagaRadar trata a busca de emprego como um funil: cada candidatura vira um car
 | Frontend | React + TypeScript + Vite |
 | Backend | NestJS (Node.js + TypeScript) |
 | Banco de dados | PostgreSQL |
-| Testes | Jest |
+| Testes | Vitest |
 | CI | GitHub Actions |
 
 ## Como rodar
 
-> Em construção. Quando o MVP estiver pronto, esta seção terá o passo a passo (`docker compose up` + `npm run dev`).
+Pré-requisitos: Node.js 22+ e npm. Docker é opcional (sobe PostgreSQL + API).
+
+```bash
+npm install
+npm run dev:api   # API NestJS em http://localhost:3000/api/health
+npm run dev       # frontend Vite em http://127.0.0.1:5173 (proxy /api)
+```
+
+Com Docker:
+
+```bash
+docker compose up --build   # PostgreSQL 17 + API
+```
+
+Qualidade:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Estrutura: monorepo com workspaces npm — `apps/api` (NestJS) e `apps/web`
+(React + Vite). A regra das etapas do funil (avanço de uma etapa por vez,
+encerramento de qualquer etapa ativa, sem reabrir encerrada) já vive em
+`apps/api/src/applications/` com testes; o kanban em si é a próxima etapa
+do [roadmap](docs/ROADMAP.md).
 
 ## Roadmap
 
